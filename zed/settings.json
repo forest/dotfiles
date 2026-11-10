@@ -41,6 +41,10 @@
         "default_minimum_tokens": "10000",
       },
     },
+    "posthog": {
+      "enabled": true,
+      "url": "https://mcp.posthog.com/mcp"
+    },
   },
   "edit_predictions": {
     "mode": "subtle",
