@@ -43,6 +43,10 @@ Read these only when relevant to the task at hand — they're not auto-loaded:
 - `~/.agents/rules.md` — The 12 working rules (read on non-trivial tasks; caution-over-speed bias applies)
 - `~/.agents/git.md` — Commit/PR attribution rules and PR summary writing style (read before creating commits or PRs)
 
+## Comment review before commits and PRs
+
+Before you commit or open a pull request, load the `pstack:no-comments` skill, run it on the diff against the base branch, and apply its accepted findings. Skip it when the diff adds or changes no comments, doc comments, or lint suppressions.
+
 <!-- scribe:begin — managed by `scribe init`, do not edit by hand -->
 
 ## jarvis-kb Knowledge Base

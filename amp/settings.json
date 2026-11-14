@@ -1,18 +1,7 @@
 {
-  "amp.workspaces": [
-    {
-      "path": "/Users/forest/code/account-steward",
-      "allowAllMcpServers": true
-    }
-  ],
-  "amp.skills.disableClaudeCodeSkills": true,
-  "amp.git.commit.coauthor.enabled": false,
+  "amp.remoteThreadCreation.enabled": true,
+  "amp.gauge": "tokens",
   "amp.mcpTrustedServers": [
-    {
-      "serverName": "mishka-chelekom",
-      "specHash": "8da45682c3e50949c4a571454b9df9e8164fa24a6103c730f02420fc15ee0f82",
-      "allow": true
-    },
     {
       "serverName": "tidewave",
       "specHash": "0c411c149fc79d884dfa66277cbaaabca8f39ff619d6634fb673a9417115f7bd",
@@ -25,29 +14,77 @@
     }
   },
   "amp.pstack.models": {
+    "hardest": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
+    },
     "feature": {
-      "model": "openai/gpt-5.6-sol",
+      "model": "openai/gpt-6.1-sol",
+      "effort": "high"
+    },
+    "refactoring": {
+      "model": "openai/gpt-6.1-sol",
       "effort": "high"
     },
     "bug-fix": {
-      "model": "openai/gpt-5.6-sol",
+      "model": "openai/gpt-6.1-sol",
+      "effort": "high"
+    },
+    "perf-issue": {
+      "model": "openai/gpt-6.1-sol",
       "effort": "high"
     },
     "hillclimb": {
       "model": "openai/gpt-6.1-sol",
-      "effort": "xhigh"
+      "effort": "high"
+    },
+    "judgment": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
+    },
+    "how-explorer": {
+      "model": "openai/gpt-5.6-terra",
+      "effort": "high"
+    },
+    "how-explainer": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
     },
     "why-investigator": {
-      "model": "openai/gpt-5.6-sol",
+      "model": "openai/gpt-6.1-sol",
+      "effort": "high"
+    },
+    "why-synthesizer": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
+    },
+    "reflect-tooling": {
+      "model": "openai/gpt-6.1-sol",
+      "effort": "high"
+    },
+    "reflect-judgment": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
+    },
+    "reflect-divergent": {
+      "model": "openai/gpt-6-astra",
+      "effort": "high"
+    },
+    "reflect-synthesizer": {
+      "model": "openai/gpt-6-astra",
       "effort": "high"
     },
     "swarm-worker": {
-      "model": "openai/gpt-5.6-sol",
+      "model": "openai/gpt-6.1-sol",
+      "effort": "high"
+    },
+    "comment-reviewer": {
+      "model": "openai/gpt-6-astra",
       "effort": "high"
     },
     "arena-runners": [
       {
-        "model": "openai/gpt-5.6-sol",
+        "model": "openai/gpt-6-astra",
         "effort": "high"
       },
       {
@@ -55,13 +92,13 @@
         "effort": "high"
       },
       {
-        "model": "openai/gpt-6-astra",
-        "effort": "xhigh"
+        "model": "openai/gpt-5.6-terra",
+        "effort": "high"
       }
     ],
     "arena-cross-judge": [
       {
-        "model": "openai/gpt-5.6-sol",
+        "model": "openai/gpt-6-astra",
         "effort": "high"
       },
       {
@@ -69,13 +106,13 @@
         "effort": "high"
       },
       {
-        "model": "openai/gpt-6-astra",
-        "effort": "xhigh"
+        "model": "openai/gpt-5.6-terra",
+        "effort": "high"
       }
     ],
     "architect-runners": [
       {
-        "model": "openai/gpt-5.6-sol",
+        "model": "openai/gpt-6-astra",
         "effort": "high"
       },
       {
@@ -83,13 +120,13 @@
         "effort": "high"
       },
       {
-        "model": "openai/gpt-6-astra",
-        "effort": "xhigh"
+        "model": "openai/gpt-5.6-terra",
+        "effort": "high"
       }
     ],
     "interrogate-reviewers": [
       {
-        "model": "openai/gpt-5.6-sol",
+        "model": "openai/gpt-6-astra",
         "effort": "high"
       },
       {
@@ -97,13 +134,9 @@
         "effort": "high"
       },
       {
-        "model": "openai/gpt-6-astra",
-        "effort": "xhigh"
+        "model": "openai/gpt-5.6-terra",
+        "effort": "high"
       }
-    ],
-    "hardest": {
-      "model": "openai/gpt-6-astra",
-      "effort": "xhigh"
-    }
+    ]
   }
 }
