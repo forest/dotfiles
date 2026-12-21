@@ -55,3 +55,7 @@ alias reload='exec $SHELL'
 [[ -f "$HOME/.config/functions.zsh" ]] && source "$HOME/.config/functions.zsh"
 [[ -f "$HOME/.config/aliases.zsh" ]] && source "$HOME/.config/aliases.zsh"
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/forest/.local/bin:$PATH"
