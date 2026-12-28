@@ -1,6 +1,5 @@
 [tools]
 "cargo:dotenvy" = "latest"
-"cargo:eza" = "latest"
 "cargo:tealdeer" = "latest"
 "cargo:typos-cli" = "latest"
 "cargo:worktrunk" = "latest"

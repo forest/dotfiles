@@ -32,15 +32,12 @@ if ! command -v mise >/dev/null; then
   brew install mise
 fi
 
-fancy_echo "Linking dotfiles..."
 mise trust mise.toml
-./install
+mise bootstrap
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   KEEP_ZSHRC=yes RUNZSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
-
-brew bundle
 
 # if [[ ! $(psql -U postgres -c '\du' | grep 'postgres') ]]
 # then

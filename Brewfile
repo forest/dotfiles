@@ -69,7 +69,6 @@ cask "zed"
 # Terminal
 brew "eza"
 brew "zsh"
-brew "starship"
 brew "lazygit" # TUI git terminal
 # brew "superfile" # TUI file manager
 # brew "yazi" # TUI file manager

@@ -23,22 +23,21 @@ management uses [mise dot](https://mise.jdx.dev/dotfiles.html). Homebrew manages
 ## Install
 
 On a new Mac, clone this repository into `~/dotfiles` and run `./bootstrap.sh` there.
-The script installs Homebrew and mise if needed, trusts `mise.toml`, links the dotfiles,
-installs Oh My Zsh, and runs `brew bundle`. Run `./set-defaults.sh` separately for my macOS defaults.
+The script installs Homebrew, Git, and mise if needed, trusts `mise.toml`, runs `mise bootstrap`,
+and installs Oh My Zsh. Run `./set-defaults.sh` separately for my macOS defaults.
 
-On an existing machine, keep your symlinks. With a version of mise that supports `mise dot`,
-run these commands from `~/dotfiles`:
+From `~/dotfiles`, preview or repeat setup with a version of mise that supports bootstrap hooks:
 
 ```sh
 mise trust mise.toml
-./install --dry-run
-./install
-mise dot status
+mise bootstrap --dry-run
+mise bootstrap
 ```
 
+Mise links dotfiles, installs missing Brewfile packages without upgrading existing ones,
+then installs the tools in `mise/config.toml`. To change only links, edit `[dotfiles]` in
+`mise.toml`, preview with `./install --dry-run`, then run `./install` and `mise dot status`.
 If a regular file or directory blocks a link, review its contents and move it aside before you retry.
-To add a link, edit `[dotfiles]` in `mise.toml` and run `./install`. Run `brew bundle` separately
-to update packages. The linked `mise/config.toml` still controls global tools and settings.
 
 ## Most Frequently Used Commands
 
