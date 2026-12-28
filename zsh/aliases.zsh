@@ -24,7 +24,7 @@ alias livebookup='mix escript.install hex livebook'
 # git
 # aliases on top of https://github.com/davidde/git#aliases-cheatsheet
 alias gdc='git diff --cached'
-alias gpc='git push origin $(git_current_branch)'
+alias gpc='git push origin "$(git branch --show-current)"'
 alias gs='git status -sb'
 alias gstp='git stash pop'
 alias gl="git log --graph --all --pretty='format:%C(auto)%h %C(cyan)%ar %C(auto)%d %C(magenta)%an %C(auto)%s'"
@@ -88,6 +88,9 @@ alias phpstart='brew services start php@8.3'
 alias phpstop='brew services stop php@8.3'
 
 # list (ls)
+alias ls='eza'
+alias ll='eza -l'
+alias l='eza -l -F'
 alias la='eza -all --long --header --git --no-user'
 alias lt='eza --header --no-filesize --no-git --no-user --no-time --no-permissions --tree --git-ignore'
 alias lta='eza --long --header --git --no-user --tree --git-ignore'

@@ -21,7 +21,6 @@ pre-tools = 'brew bundle --file="{{ config_root }}/Brewfile" --no-upgrade'
 "~/.config/direnv" = "direnv"
 "~/.config/lazygit/config.yml" = "git/lazygit.yml"
 "~/.config/mise" = "mise"
-"~/.config/ohmyzsh" = "ohmyzsh"
 "~/.config/opencode/AGENTS.md" = "agents/AGENTS.md"
 "~/.config/opencode/opencode.json" = "opencode/opencode.json"
 "~/.config/starship.toml" = "starship.toml"

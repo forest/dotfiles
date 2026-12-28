@@ -4,9 +4,9 @@ I :heart: dotfiles.
 
 ## About
 
-Dotfiles are what power your system. These are mine. They're mostly for OS X since that's what I use. My default shell
-these days is zsh. I use [oh-my-zsh](https://ohmyz.sh/) for managing lots of common stuff. All of the dotfile
-management uses [mise dot](https://mise.jdx.dev/dotfiles.html). Homebrew manages packages.
+I use native Zsh on macOS with Starship, fzf, and Git shortcuts from `zsh/git`.
+[Mise](https://mise.jdx.dev/bootstrap.html) manages dotfiles and development tools.
+Homebrew manages system packages and applications.
 
 ## Whats in it?
 
@@ -23,8 +23,8 @@ management uses [mise dot](https://mise.jdx.dev/dotfiles.html). Homebrew manages
 ## Install
 
 On a new Mac, clone this repository into `~/dotfiles` and run `./bootstrap.sh` there.
-The script installs Homebrew, Git, and mise if needed, trusts `mise.toml`, runs `mise bootstrap`,
-and installs Oh My Zsh. Run `./set-defaults.sh` separately for my macOS defaults.
+The script installs Homebrew, Git, and mise if needed, trusts `mise.toml`, and runs `mise bootstrap`.
+Run `./set-defaults.sh` separately for my macOS defaults.
 
 From `~/dotfiles`, preview or repeat setup with a version of mise that supports bootstrap hooks:
 
