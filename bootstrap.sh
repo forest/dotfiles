@@ -7,6 +7,8 @@
 
 set -e
 
+cd "$(dirname "$0")"
+
 fancy_echo() {
   local fmt="$1"; shift
 
@@ -19,22 +21,26 @@ fancy_echo() {
 if ! command -v brew >/dev/null; then
   fancy_echo "Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  brew tap homebrew/bundle
+  export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 fi
 
 if ! command -v git >/dev/null; then
   brew install git
 fi
 
-# fancy_echo "Updating Homebrew..."
-# brew update
-# brew bundle --file=$HOME/dotfiles/Brewfile
-
-# install ohmyzsh
-sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+if ! command -v mise >/dev/null; then
+  brew install mise
+fi
 
 fancy_echo "Linking dotfiles..."
+mise trust mise.toml
 ./install
+
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  KEEP_ZSHRC=yes RUNZSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+
+brew bundle
 
 # if [[ ! $(psql -U postgres -c '\du' | grep 'postgres') ]]
 # then

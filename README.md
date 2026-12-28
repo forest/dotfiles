@@ -6,7 +6,7 @@ I :heart: dotfiles.
 
 Dotfiles are what power your system. These are mine. They're mostly for OS X since that's what I use. My default shell
 these days is zsh. I use [oh-my-zsh](https://ohmyz.sh/) for managing lots of common stuff. All of the dotfile
-management is done with [dotbot](https://github.com/anishathalye/dotbot) and packages are managed with homebrew.
+management uses [mise dot](https://mise.jdx.dev/dotfiles.html). Homebrew manages packages.
 
 ## Whats in it?
 
@@ -22,10 +22,23 @@ management is done with [dotbot](https://github.com/anishathalye/dotbot) and pac
 
 ## Install
 
-Running `./bootstrap.sh` will install all dependencies and create symlinks to all of the dotfiles. I try to make sure
-its up to date but every now and then there is a missing dependency. If you want to set up your mac with the same
-defaults that I do you can also run `./set-defaults.sh`. If you need to add new dotfiles or symlinks in the future then
-you can simply edit the `install.conf.yaml` file and run `./install` in the dotfiles dir.
+On a new Mac, clone this repository into `~/dotfiles` and run `./bootstrap.sh` there.
+The script installs Homebrew and mise if needed, trusts `mise.toml`, links the dotfiles,
+installs Oh My Zsh, and runs `brew bundle`. Run `./set-defaults.sh` separately for my macOS defaults.
+
+On an existing machine, keep your symlinks. With a version of mise that supports `mise dot`,
+run these commands from `~/dotfiles`:
+
+```sh
+mise trust mise.toml
+./install --dry-run
+./install
+mise dot status
+```
+
+If a regular file or directory blocks a link, review its contents and move it aside before you retry.
+To add a link, edit `[dotfiles]` in `mise.toml` and run `./install`. Run `brew bundle` separately
+to update packages. The linked `mise/config.toml` still controls global tools and settings.
 
 ## Most Frequently Used Commands
 
