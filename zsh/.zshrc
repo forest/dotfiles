@@ -41,9 +41,6 @@ if (( $+commands[op] )); then
 fi
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 (( $+commands[entire] )) && source <(entire completion zsh)
-if command -v wt >/dev/null 2>&1; then
-  eval "$(command wt config shell init zsh)"
-fi
 
 # User configuration
 alias reload='exec $SHELL'

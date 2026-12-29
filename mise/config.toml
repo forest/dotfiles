@@ -2,7 +2,6 @@
 "cargo:dotenvy" = "latest"
 "cargo:tealdeer" = "latest"
 "cargo:typos-cli" = "latest"
-"cargo:worktrunk" = "latest"
 elixir = "1.20.2-otp-29"
 erlang = "29.0.3"
 nodejs = "25.9.0"
@@ -14,6 +13,4 @@ rust = "latest"
 [settings]
 experimental = true
 
-
-[env]
-_.source = "~/.config/mise/op-env.sh"
+# env_file = '.env.local' # load env vars from a dotenv file, see `MISE_ENV_FILE`

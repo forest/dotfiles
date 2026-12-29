@@ -58,23 +58,6 @@ git config --global merge.conflictstyle  zdiff3
 git config --global init.defaultBranch   main
 
 # ──────────────────────────────────────────────
-# Rust / Cargo (needed for worktrunk)
-# ──────────────────────────────────────────────
-if ! command -v cargo &>/dev/null; then
-	log "Installing Rust toolchain..."
-	curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-fi
-# Ensure cargo bin is on PATH regardless of how/where cargo was installed
-export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
-
-# ──────────────────────────────────────────────
-# Worktrunk
-# ──────────────────────────────────────────────
-log "Installing worktrunk..."
-cargo install worktrunk
-wt config shell install --yes
-
-# ──────────────────────────────────────────────
 # Tidewave MCP
 # ──────────────────────────────────────────────
 log "Adding Tidewave MCP..."
@@ -84,8 +67,6 @@ claude mcp add --transport http tidewave http://localhost:4000/tidewave/mcp
 # Claude Code plugins
 # ──────────────────────────────────────────────
 log "Installing Claude Code plugins..."
-claude plugin marketplace add max-sixty/worktrunk
-claude plugin install worktrunk@worktrunk
 claude plugin marketplace add obra/superpowers-marketplace
 claude plugin install superpowers@superpowers-marketplace
 claude plugin marketplace add georgeguimaraes/claude-code-elixir
@@ -106,8 +87,6 @@ log "Adding zsh additions..."
 ADDITIONS_BLOCK='
 # ── sprite-up additions ────────────────────────
 
-export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
-
 # Elixir / Mix
 alias im="iex -S mix"
 alias mf="mix format"
@@ -119,23 +98,6 @@ alias mdg="mix deps.get && mix deps.unlock --unused"
 alias mc="mix compile"
 alias mqc="mix qc"
 alias mci="mix ci"
-
-# Worktrunk
-alias wnf="wt switch --create"
-alias waf="wt switch --create --base=@"
-wsy() {
-	git fetch
-	local branch
-	branch=$(git branch --show-current)
-	local default
-	default=$(wt config state default-branch)
-	if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
-		git rebase "origin/$default" && git push
-	else
-		echo "Remote deleted — cleaning up $branch"
-		wt remove @ && wt switch ^
-	fi
-}
 
 # ─────────────────────────────────────────────
 '

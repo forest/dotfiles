@@ -39,6 +39,10 @@ then installs the tools in `mise/config.toml`. To change only links, edit `[dotf
 `mise.toml`, preview with `./install --dry-run`, then run `./install` and `mise dot status`.
 If a regular file or directory blocks a link, review its contents and move it aside before you retry.
 
+After linking, review `mise/code.toml` and run `mise trust ~/code/.mise.toml` once.
+Mise reads the 1Password pipe at `~/code/.env.local` only in `~/code` and its subdirectories.
+Leaving that tree restores the previous environment.
+
 ## Most Frequently Used Commands
 
 ### Git
