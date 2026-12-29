@@ -3,3 +3,5 @@ Brewfile.lock.json
 zed/prompts/*.mdb
 .tokensave
 agents/skills/synced/
+codex/skills/.system/
+agents/skills/.trash/

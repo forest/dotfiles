@@ -14,4 +14,6 @@ rust = "latest"
 [settings]
 experimental = true
 
-env_file = '.env.local' # load env vars from a dotenv file, see `MISE_ENV_FILE`
+
+[env]
+_.source = "~/.config/mise/op-env.sh"
